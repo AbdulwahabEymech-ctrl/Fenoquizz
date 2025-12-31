@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FenoQuiz - Fenomen Yarışı</title>
+    <style>
+        body { background: #0f172a; color: white; font-family: sans-serif; text-align: center; }
+        .box { background: #1e293b; padding: 20px; border-radius: 20px; margin: 20px; border: 2px solid #3b82f6; }
+        button { background: #3b82f6; color: white; border: none; padding: 15px; margin: 10px; border-radius: 10px; width: 90%; font-size: 18px; }
+        #score { color: #f59e0b; font-size: 24px; }
+    </style>
+</head>
+<body>
+    <h1>FenoQuiz 🚀</h1>
+    <p>Puan: <span id="score">0</span></p>
+    <div class="box" id="game">
+        <h2 id="q">Yükleniyor...</h2>
+        <div id="btns"></div>
+    </div>
+    <script>
+        const qs = [
+            {q: "En çok abonesi olan YouTuber?", a: ["Enes Batur", "Orkun", "Reynmen"], c: 0},
+            {q: "Mevzular Açık Mikrofon sunucusu?", a: ["Oğuzhan Uğur", "Halil İbrahim", "Danla"], c: 0}
+        ];
+        let idx = 0, s = 0;
+        function show() {
+            const item = qs[idx];
+            document.getElementById("q").innerText = item.q;
+            const bDiv = document.getElementById("btns");
+            bDiv.innerHTML = "";
+            item.a.forEach((opt, i) => {
+                const b = document.createElement("button");
+                b.innerText = opt;
+                b.onclick = () => {
+                    if(i === item.c) { s += 10; alert("Doğru! 🎉"); }
+                    else { alert("Yanlış! 😢"); }
+                    idx++;
+                    if(idx < qs.length) show();
+                    else alert("Bitti! Puan: " + s);
+                    document.getElementById("score").innerText = s;
+                };
+                bDiv.appendChild(b);
+            });
+        }
+        show();
+    </script>
+</body>
+</html>
